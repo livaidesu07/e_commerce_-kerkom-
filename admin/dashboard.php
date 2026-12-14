@@ -58,6 +58,7 @@ $totalTamu = mysqli_fetch_assoc($queryTamu)["total"];
     <ul>
         <li><a href="booking.php">Kelola Data Booking</a></li>
         <li><a href="logout.php">Logout</a></li>
+        <li><a href="../index.html">Kembali ke Website</a>
     </ul>
 
 </body>
