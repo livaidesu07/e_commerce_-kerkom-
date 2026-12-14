@@ -2,8 +2,8 @@
 > Villa Omah Noto Cijeruk
 
 ## 👥Anggota Kelompok
-|No.|Nama Lengkap|NIM|GitHub|
-|:--|:---|:---|:---|
+|No.|Nama Lengkap|NIM|Username GitHub|Link GitHub|
+|:--|:---|:---|:---|:---|
 |1.|Athila Marcello|2522105001|[@athilamarcello17-prog]|(https://github.com/athilamarcello17-prog)|
 |2.|Fahlevi Luthfiansyah|2522105061|[@livaidesu07]|(https://github.com/livaidesu07)|
 |3.|Fairuz Gatan Septariansyah|2522105019|[@eFGeeLv09]|(https://github.com/eFGeeLv09)|

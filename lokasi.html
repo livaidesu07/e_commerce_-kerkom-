@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Lokasi | Omah Noto Cijeruk</title>
+    <title>Lokasi - Omah Noto Cijeruk</title>
 
     <meta
         name="description"
@@ -12,62 +12,44 @@
     >
 
     <link rel="stylesheet" href="css/style.css">
+    </head>
 
-    <!-- Khusus halaman Lokasi: menyamakan navbar dan WhatsApp dengan Home -->
+<body class="location-page">
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header>
+      <nav>
+
+        <div class="logo">
+
+        <img 
+          src="images/logo-omah-noto.png" 
+          alt="Logo Omah Noto Cijeruk" 
+        />
+
+          <div class="logo-text">
+            <span>Omah Noto</span>
+            <small>Cijeruk</small>
+          </div>
+
+        </div>
+
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tentang.html">Tentang Villa</a></li>
+          <li><a href="fasilitas.html">Fasilitas</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="harga.html">Harga</a></li>
+          <li><a href="sekitar.html">Sekitar Villa</a></li>
+          <li><a href="lokasi.html" class="active" aria-current="page">Lokasi</a></li>
+          <li><a href="booking.html">Booking</a></li>
+        </ul>
+      </nav>
+    </header>
+    
     <style>
-        body.location-page > header {
-            position: absolute !important;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(30, 30, 29, 0.76) !important;
-            -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
-            backdrop-filter: blur(18px) saturate(145%) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10);
-        }
-
-        body.location-page > header nav {
-            background: transparent !important;
-        }
-
-        body.location-page > header .logo {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        body.location-page > header .logo img {
-            width: 70px;
-            height: 70px;
-            object-fit: cover;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        body.location-page > header .logo-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.05;
-        }
-
-        body.location-page > header .logo-text > span {
-            color: #fff;
-        }
-
-        body.location-page > header .logo-text small {
-            color: #c6a15b;
-            letter-spacing: 0.35em;
-        }
-
-        body.location-page > header nav ul li a {
-            color: #f7f4ed;
-        }
-
-        body.location-page > header nav ul li a.active {
-            color: #c6a15b;
-        }
 
         /* Widget dibuat seukuran widget Home, hanya pada halaman Lokasi */
         body.location-page .whatsapp-float {
@@ -197,35 +179,6 @@
         rel="stylesheet"
     >
 </head>
-
-<body class="location-page">
-
-    <!-- =========================
-         NAVBAR
-    ========================== -->
-    <header>
-      <nav aria-label="Navigasi utama">
-        <div class="logo">
-          <img src="images/logo-omah-noto.png" alt="Logo Omah Noto Cijeruk" />
-
-          <div class="logo-text">
-            <span>Omah Noto</span>
-            <small>Cijeruk</small>
-          </div>
-        </div>
-
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="tentang.html">Tentang Villa</a></li>
-          <li><a href="fasilitas.html">Fasilitas</a></li>
-          <li><a href="galeri.html">Galeri</a></li>
-          <li><a href="harga.html">Harga</a></li>
-          <li><a href="sekitar.html">Sekitar Villa</a></li>
-          <li><a href="lokasi.html" class="active" aria-current="page">Lokasi</a></li>
-          <li><a href="booking.html">Booking</a></li>
-        </ul>
-      </nav>
-    </header>
 
 
     <!-- =========================
