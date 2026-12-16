@@ -1,0 +1,247 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark: #24221e;
+    --dark-soft: #302c26;
+    --gold: #c9a45c;
+    --gold-light: #dfc58e;
+    --ivory: #f7f4ed;
+    --white: #ffffff;
+    --text: #40382f;
+    --muted: #93897c;
+    --border: #eae4d9;
+}
+
+body.login-page {
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    background:
+        linear-gradient(rgba(36, 34, 30, 0.78), rgba(36, 34, 30, 0.88)),
+        url("../images/hero-villa.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 460px;
+}
+
+.login-card {
+    background: var(--ivory);
+    padding: 45px 42px 30px;
+    border-radius: 5px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+    border-top: 4px solid var(--gold);
+}
+
+/* BRAND */
+
+.login-brand {
+    text-align: center;
+}
+
+.login-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.login-eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 7px;
+}
+
+.login-brand h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.login-subtitle {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    margin-top: 5px;
+}
+
+/* DIVIDER */
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin: 27px 0;
+}
+
+.login-divider span {
+    height: 1px;
+    width: 75px;
+    background: var(--border);
+}
+
+.login-divider i {
+    color: var(--gold);
+    font-size: 13px;
+    font-style: normal;
+}
+
+/* HEADING */
+
+.login-heading {
+    margin-bottom: 23px;
+}
+
+.login-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.login-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* ALERT */
+
+.login-alert {
+    background: #f8e8e5;
+    color: #a33c30;
+    border-left: 3px solid #b84d40;
+    padding: 12px 14px;
+    font-size: 11px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* FORM */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #b5ada2;
+}
+
+/* BUTTON */
+
+.login-button {
+    width: 100%;
+    height: 49px;
+    margin-top: 5px;
+    border: none;
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-button span {
+    margin-left: 8px;
+    color: var(--gold-light);
+    font-size: 16px;
+}
+
+.login-button:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+/* BACK TO WEBSITE */
+
+.back-website {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-website:hover {
+    color: var(--gold);
+}
+
+/* FOOTER */
+
+.login-footer {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    margin-top: 28px;
+    padding-top: 18px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 0.5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 35px 25px 25px;
+    }
+
+    .login-brand h1 {
+        font-size: 33px;
+    }
+
+    .login-logo {
+        width: 85px;
+        height: 85px;
+    }
+}

@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -8,58 +9,266 @@ if (!isset($_SESSION["id_admin"])) {
 
 require_once "../config/koneksi.php";
 
-// Menghitung total booking
+// DATA STATISTIK
 $queryBooking = mysqli_query($conn, "SELECT COUNT(*) AS total FROM booking");
-$totalBooking = mysqli_fetch_assoc($queryBooking)["total"];
+$totalBooking = mysqli_fetch_assoc($queryBooking)["total"] ?? 0;
 
-// Menghitung booking menunggu
 $queryMenunggu = mysqli_query($conn, "SELECT COUNT(*) AS total FROM booking WHERE status = 'Menunggu'");
-$totalMenunggu = mysqli_fetch_assoc($queryMenunggu)["total"];
+$totalMenunggu = mysqli_fetch_assoc($queryMenunggu)["total"] ?? 0;
 
-// Menghitung booking dikonfirmasi
 $queryKonfirmasi = mysqli_query($conn, "SELECT COUNT(*) AS total FROM booking WHERE status = 'Dikonfirmasi'");
-$totalKonfirmasi = mysqli_fetch_assoc($queryKonfirmasi)["total"];
+$totalKonfirmasi = mysqli_fetch_assoc($queryKonfirmasi)["total"] ?? 0;
 
-// Menghitung total tamu
 $queryTamu = mysqli_query($conn, "SELECT COUNT(*) AS total FROM tamu");
-$totalTamu = mysqli_fetch_assoc($queryTamu)["total"];
+$totalTamu = mysqli_fetch_assoc($queryTamu)["total"] ?? 0;
+
+$namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard Admin - Omah Noto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Admin | Omah Noto Cijeruk</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="dashboard.css">
 </head>
-<body>
 
-    <h1>Dashboard Admin</h1>
+<body class="admin-dashboard">
 
-    <h3>Selamat Datang, 
-        <?php echo htmlspecialchars($_SESSION["nama_admin"]); ?>!
-    </h3>
+    <div class="admin-wrapper">
 
-    <hr>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-    <h2>Ringkasan Data</h2>
+            <div class="sidebar-brand">
+                  <img
+        src="../images/logo-omah-noto.png"
+        alt="Logo Omah Noto"
+        class="brand-image"
+    >
 
-    <p>Total Booking: <?php echo $totalBooking; ?></p>
+                <div class="brand-text">
+                    <h2>Omah Noto</h2>
+                    <span>CIJERUK</span>
+                </div>
+            </div>
 
-    <p>Booking Menunggu: <?php echo $totalMenunggu; ?></p>
+            <div class="sidebar-divider"></div>
 
-    <p>Booking Dikonfirmasi: <?php echo $totalKonfirmasi; ?></p>
+            <p class="sidebar-label">MAIN MENU</p>
 
-    <p>Total Tamu: <?php echo $totalTamu; ?></p>
+            <nav class="sidebar-menu">
 
-    <hr>
+                <a href="dashboard.php" class="menu-item active">
+                    <span class="menu-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
 
-    <h2>Menu Admin</h2>
+                <a href="booking.php" class="menu-item">
+                    <span class="menu-icon">▤</span>
+                    <span>Kelola Booking</span>
+                </a>
 
-    <ul>
-        <li><a href="booking.php">Kelola Data Booking</a></li>
-        <li><a href="logout.php">Logout</a></li>
-        <li><a href="../index.html">Kembali ke Website</a>
-    </ul>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <p class="sidebar-label">WEBSITE</p>
+
+                <a href="../index.html" class="menu-item">
+                    <span class="menu-icon">↗</span>
+                    <span>Kembali ke Website</span>
+                </a>
+
+                <a href="logout.php" class="menu-item logout-link">
+                    <span class="menu-icon">⇥</span>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <span>OMAH NOTO CIJERUK</span>
+                <small>ADMINISTRATION PANEL</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <p class="topbar-label">ADMINISTRATION</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <?= strtoupper(substr($namaAdmin, 0, 1)); ?>
+                    </div>
+
+                    <div class="profile-info">
+                        <strong><?= $namaAdmin; ?></strong>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+
+                <div class="welcome-content">
+                    <span class="welcome-label">WELCOME BACK</span>
+
+                    <h2>Selamat Datang,<br>
+                        <span><?= $namaAdmin; ?></span>
+                    </h2>
+
+                    <p>
+                        Kelola reservasi dan pantau aktivitas pemesanan
+                        Omah Noto Cijeruk melalui dashboard ini.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">
+                    <span>OMAH</span>
+                    <strong>NOTO</strong>
+                    <small>CIJERUK</small>
+                </div>
+
+            </section>
+
+
+            <!-- STATISTIK -->
+            <section class="statistics-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">OVERVIEW</span>
+                        <h2>Ringkasan Data</h2>
+                    </div>
+
+                    <span class="section-description">
+                        Statistik aktivitas reservasi villa
+                    </span>
+                </div>
+
+
+                <div class="statistics-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <span>Total Booking</span>
+                            <div class="stat-icon">▤</div>
+                        </div>
+
+                        <h3><?= $totalBooking; ?></h3>
+
+                        <p>Seluruh pemesanan</p>
+                    </article>
+
+
+                    <article class="stat-card waiting-card">
+                        <div class="stat-card-top">
+                            <span>Booking Menunggu</span>
+                            <div class="stat-icon">◷</div>
+                        </div>
+
+                        <h3><?= $totalMenunggu; ?></h3>
+
+                        <p>Menunggu konfirmasi admin</p>
+                    </article>
+
+
+                    <article class="stat-card confirmed-card">
+                        <div class="stat-card-top">
+                            <span>Dikonfirmasi</span>
+                            <div class="stat-icon">✓</div>
+                        </div>
+
+                        <h3><?= $totalKonfirmasi; ?></h3>
+
+                        <p>Booking telah disetujui</p>
+                    </article>
+
+
+                    <article class="stat-card guest-card">
+                        <div class="stat-card-top">
+                            <span>Total Tamu</span>
+                            <div class="stat-icon">♙</div>
+                        </div>
+
+                        <h3><?= $totalTamu; ?></h3>
+
+                        <p>Data pelanggan terdaftar</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTION -->
+            <section class="quick-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">QUICK ACCESS</span>
+                        <h2>Akses Cepat</h2>
+                    </div>
+                </div>
+
+
+                <div class="quick-card">
+
+                    <div class="quick-card-content">
+                        <span class="quick-label">RESERVATION MANAGEMENT</span>
+
+                        <h3>Kelola Pemesanan Villa</h3>
+
+                        <p>
+                            Periksa data reservasi, tinjau permintaan tamu,
+                            dan kelola status konfirmasi booking.
+                        </p>
+
+                        <a href="booking.php" class="quick-button">
+                            Buka Data Booking
+                            <span>→</span>
+                        </a>
+                    </div>
+
+                    <div class="quick-decoration">
+                        <span>01</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="admin-footer">
+                <p>© 2026 Omah Noto Cijeruk. All Rights Reserved.</p>
+                <span>ADMIN PANEL</span>
+            </footer>
+
+        </main>
+
+    </div>
 
 </body>
 </html>

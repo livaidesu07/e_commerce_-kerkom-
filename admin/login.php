@@ -4,35 +4,40 @@ require_once "../config/koneksi.php";
 
 $pesan = "";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = trim($_POST["username"]);
-    $password = $_POST["password"];
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $username = trim($_POST["username"] ?? "");
+    $password = $_POST["password"] ?? "";
 
     $stmt = mysqli_prepare(
         $conn,
         "SELECT id_admin, nama_admin, username, password
-         FROM admin WHERE username = ?"
+         FROM admin
+         WHERE username = ?"
     );
 
     mysqli_stmt_bind_param($stmt, "s", $username);
     mysqli_stmt_execute($stmt);
 
     $hasil = mysqli_stmt_get_result($stmt);
+    $admin = mysqli_fetch_assoc($hasil);
 
-    if ($admin = mysqli_fetch_assoc($hasil)) {
-        if (password_verify($password, $admin["password"])) {
-            session_regenerate_id(true);
+    if ($admin && password_verify($password, $admin["password"])) {
 
-            $_SESSION["id_admin"] = $admin["id_admin"];
-            $_SESSION["nama_admin"] = $admin["nama_admin"];
-            $_SESSION["username"] = $admin["username"];
+        session_regenerate_id(true);
 
-            header("Location: dashboard.php");
-            exit;
-        }
+        $_SESSION["id_admin"] = $admin["id_admin"];
+        $_SESSION["nama_admin"] = $admin["nama_admin"];
+        $_SESSION["username"] = $admin["username"];
+
+        header("Location: dashboard.php");
+        exit;
+
+    } else {
+        $pesan = "Username atau password salah!";
     }
 
-    $pesan = "Username atau password salah!";
+    mysqli_stmt_close($stmt);
 }
 ?>
 
@@ -40,23 +45,105 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Login Admin - Omah Noto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login Administrator | Omah Noto Cijeruk</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS KHUSUS LOGIN -->
+    <link rel="stylesheet" href="login.css">
 </head>
-<body>
 
-    <h2>Login Admin Omah Noto Cijeruk</h2>
+<body class="login-page">
 
-    <p><?php echo htmlspecialchars($pesan); ?></p>
+    <main class="login-wrapper">
 
-    <form method="POST">
-        <label>Username</label><br>
-        <input type="text" name="username" required><br><br>
+        <section class="login-card">
 
-        <label>Password</label><br>
-        <input type="password" name="password" required><br><br>
+            <div class="login-brand">
+                <img
+                    src="../images/logo-omah-noto.png"
+                    alt="Logo Omah Noto"
+                    class="login-logo"
+                >
 
-        <button type="submit">Login</button>
-    </form>
+                <p class="login-eyebrow">OMAH NOTO CIJERUK</p>
+
+                <h1>Administrator</h1>
+
+                <p class="login-subtitle">
+                    Welcome back to your management dashboard
+                </p>
+            </div>
+
+            <div class="login-divider">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+
+            <div class="login-heading">
+                <h2>Sign In</h2>
+                <p>Silakan masuk untuk mengelola website.</p>
+            </div>
+
+            <?php if (!empty($pesan)) : ?>
+                <div class="login-alert">
+                    <?= htmlspecialchars($pesan); ?>
+                </div>
+            <?php endif; ?>
+
+            <form method="POST" action="" class="login-form">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Masukkan username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">
+                    Masuk ke Dashboard
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <a href="../index.html" class="back-website">
+                ← Kembali ke Website
+            </a>
+
+            <div class="login-footer">
+                © <?= date("Y"); ?> Omah Noto Cijeruk
+            </div>
+
+        </section>
+
+    </main>
 
 </body>
 </html>
