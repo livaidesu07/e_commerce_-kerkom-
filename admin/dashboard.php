@@ -1,7 +1,11 @@
+```php
 <?php
 session_start();
 
-// Cek login admin
+// ==========================================
+// CEK SESSION ADMIN
+// ==========================================
+
 if (!isset($_SESSION["id_admin"])) {
     header("Location: login.php");
     exit;
@@ -9,26 +13,59 @@ if (!isset($_SESSION["id_admin"])) {
 
 require_once "../config/koneksi.php";
 
+// ==========================================
 // DATA STATISTIK
-$queryBooking = mysqli_query($conn, "SELECT COUNT(*) AS total FROM booking");
-$totalBooking = mysqli_fetch_assoc($queryBooking)["total"] ?? 0;
+// ==========================================
 
-$queryMenunggu = mysqli_query($conn, "SELECT COUNT(*) AS total FROM booking WHERE status = 'Menunggu'");
-$totalMenunggu = mysqli_fetch_assoc($queryMenunggu)["total"] ?? 0;
+function hitungData($conn, $sql) {
+    $query = mysqli_query($conn, $sql);
 
-$queryKonfirmasi = mysqli_query($conn, "SELECT COUNT(*) AS total FROM booking WHERE status = 'Dikonfirmasi'");
-$totalKonfirmasi = mysqli_fetch_assoc($queryKonfirmasi)["total"] ?? 0;
+    if (!$query) {
+        return 0;
+    }
 
-$queryTamu = mysqli_query($conn, "SELECT COUNT(*) AS total FROM tamu");
-$totalTamu = mysqli_fetch_assoc($queryTamu)["total"] ?? 0;
+    $data = mysqli_fetch_assoc($query);
 
-$namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
+    return (int) ($data["total"] ?? 0);
+}
+
+$totalBooking = hitungData(
+    $conn,
+    "SELECT COUNT(*) AS total FROM booking"
+);
+
+$totalMenunggu = hitungData(
+    $conn,
+    "SELECT COUNT(*) AS total FROM booking WHERE status = 'Menunggu'"
+);
+
+$totalKonfirmasi = hitungData(
+    $conn,
+    "SELECT COUNT(*) AS total FROM booking WHERE status = 'Dikonfirmasi'"
+);
+
+$totalTamu = hitungData(
+    $conn,
+    "SELECT COUNT(*) AS total FROM tamu"
+);
+
+$namaAdmin = htmlspecialchars(
+    $_SESSION["nama_admin"] ?? "Administrator",
+    ENT_QUOTES,
+    "UTF-8"
+);
+
+$inisialAdmin = strtoupper(substr($namaAdmin, 0, 1));
+
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dashboard Admin | Omah Noto Cijeruk</title>
@@ -38,14 +75,18 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="admin.css?v=2">
+    <link rel="stylesheet" href="dashboard.css?v=3">
+
 </head>
 
 <body class="admin-dashboard">
 
 <div class="admin-wrapper">
 
-    <!-- SIDEBAR -->
+    <!-- ==================================
+         SIDEBAR
+    =================================== -->
+
     <aside class="sidebar">
 
         <div class="sidebar-brand">
@@ -57,8 +98,11 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
             >
 
             <div class="brand-text">
+
                 <h2>Omah Noto</h2>
+
                 <span>CIJERUK</span>
+
             </div>
 
         </div>
@@ -70,13 +114,19 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
         <nav class="sidebar-menu">
 
             <a href="dashboard.php" class="menu-item active">
+
                 <span class="menu-icon">⌂</span>
+
                 <span>Dashboard</span>
+
             </a>
 
             <a href="booking.php" class="menu-item">
+
                 <span class="menu-icon">▤</span>
+
                 <span>Kelola Booking</span>
+
             </a>
 
         </nav>
@@ -86,45 +136,65 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
             <p class="sidebar-label">WEBSITE</p>
 
             <a href="../index.html" class="menu-item">
+
                 <span class="menu-icon">↗</span>
+
                 <span>Kembali ke Website</span>
+
             </a>
 
             <a href="logout.php" class="menu-item logout-link">
+
                 <span class="menu-icon">⇥</span>
+
                 <span>Logout</span>
+
             </a>
 
         </div>
 
         <div class="sidebar-footer">
+
             <span>OMAH NOTO CIJERUK</span>
+
             <small>ADMINISTRATION PANEL</small>
+
         </div>
 
     </aside>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- ==================================
+         MAIN CONTENT
+    =================================== -->
+
     <main class="main-content">
 
+
         <!-- TOPBAR -->
+
         <header class="topbar">
 
             <div>
+
                 <p class="topbar-label">ADMINISTRATION</p>
+
                 <h1>Dashboard</h1>
+
             </div>
 
             <div class="admin-profile">
 
                 <div class="profile-avatar">
-                    <?= strtoupper(substr($namaAdmin, 0, 1)); ?>
+                    <?= $inisialAdmin; ?>
                 </div>
 
                 <div class="profile-info">
+
                     <strong><?= $namaAdmin; ?></strong>
+
                     <span>Administrator</span>
+
                 </div>
 
             </div>
@@ -132,12 +202,17 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
         </header>
 
 
-        <!-- WELCOME -->
+        <!-- ==================================
+             WELCOME SECTION
+        =================================== -->
+
         <section class="welcome-section">
 
             <div class="welcome-content">
 
-                <span class="welcome-label">WELCOME BACK</span>
+                <span class="welcome-label">
+                    WELCOME BACK
+                </span>
 
                 <h2>
                     Selamat Datang,<br>
@@ -152,22 +227,34 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
             </div>
 
             <div class="welcome-decoration">
+
                 <span>OMAH</span>
+
                 <strong>NOTO</strong>
+
                 <small>CIJERUK</small>
+
             </div>
 
         </section>
 
 
-        <!-- STATISTIK -->
+        <!-- ==================================
+             STATISTIK
+        =================================== -->
+
         <section class="statistics-section">
 
             <div class="section-heading">
 
                 <div>
-                    <span class="section-eyebrow">OVERVIEW</span>
+
+                    <span class="section-eyebrow">
+                        OVERVIEW
+                    </span>
+
                     <h2>Ringkasan Data</h2>
+
                 </div>
 
                 <span class="section-description">
@@ -179,11 +266,17 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
 
             <div class="statistics-grid">
 
+
+                <!-- TOTAL BOOKING -->
+
                 <article class="stat-card">
 
                     <div class="stat-card-top">
+
                         <span>Total Booking</span>
+
                         <div class="stat-icon">▤</div>
+
                     </div>
 
                     <h3><?= $totalBooking; ?></h3>
@@ -193,11 +286,16 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
                 </article>
 
 
+                <!-- BOOKING MENUNGGU -->
+
                 <article class="stat-card waiting-card">
 
                     <div class="stat-card-top">
+
                         <span>Booking Menunggu</span>
+
                         <div class="stat-icon">◷</div>
+
                     </div>
 
                     <h3><?= $totalMenunggu; ?></h3>
@@ -207,11 +305,16 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
                 </article>
 
 
+                <!-- BOOKING DIKONFIRMASI -->
+
                 <article class="stat-card confirmed-card">
 
                     <div class="stat-card-top">
+
                         <span>Dikonfirmasi</span>
+
                         <div class="stat-icon">✓</div>
+
                     </div>
 
                     <h3><?= $totalKonfirmasi; ?></h3>
@@ -221,11 +324,16 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
                 </article>
 
 
+                <!-- TOTAL TAMU -->
+
                 <article class="stat-card guest-card">
 
                     <div class="stat-card-top">
+
                         <span>Total Tamu</span>
+
                         <div class="stat-icon">♙</div>
+
                     </div>
 
                     <h3><?= $totalTamu; ?></h3>
@@ -234,19 +342,28 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
 
                 </article>
 
+
             </div>
 
         </section>
 
 
-        <!-- QUICK ACTION -->
+        <!-- ==================================
+             QUICK ACCESS
+        =================================== -->
+
         <section class="quick-section">
 
             <div class="section-heading">
 
                 <div>
-                    <span class="section-eyebrow">QUICK ACCESS</span>
+
+                    <span class="section-eyebrow">
+                        QUICK ACCESS
+                    </span>
+
                     <h2>Akses Cepat</h2>
+
                 </div>
 
             </div>
@@ -268,14 +385,19 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
                     </p>
 
                     <a href="booking.php" class="quick-button">
+
                         Buka Data Booking
+
                         <span>→</span>
+
                     </a>
 
                 </div>
 
                 <div class="quick-decoration">
+
                     <span>01</span>
+
                 </div>
 
             </div>
@@ -283,20 +405,27 @@ $namaAdmin = htmlspecialchars($_SESSION["nama_admin"] ?? "Administrator");
         </section>
 
 
-        <!-- FOOTER -->
+        <!-- ==================================
+             FOOTER
+        =================================== -->
+
         <footer class="admin-footer">
 
             <p>
-                © 2026 Omah Noto Cijeruk. All Rights Reserved.
+                © <?= date("Y"); ?> Omah Noto Cijeruk.
+                All Rights Reserved.
             </p>
 
             <span>ADMIN PANEL</span>
 
         </footer>
 
+
     </main>
 
 </div>
 
 </body>
+
 </html>
+```
